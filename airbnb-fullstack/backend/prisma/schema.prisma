@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  listings     Listing[]
+  bookings     Booking[]
+  reviews      Review[]
+}
+
+model Listing {
+  id                  String    @id @default(cuid())
+  title               String
+  description         String
+  city                String
+  country             String
+  pricePerNightCents  Int
+  maxGuests           Int
+  imageUrl            String?
+  hostId              String
+  host                User      @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  bookings            Booking[]
+  reviews             Review[]
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([city])
+  @@index([hostId])
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  listingId   String
+  listing     Listing       @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  guestId     String
+  guest       User          @relation(fields: [guestId], references: [id], onDelete: Cascade)
+  checkIn     DateTime      @db.Date
+  checkOut    DateTime      @db.Date
+  guests      Int
+  subtotalCents   Int
+  serviceFeeCents Int
+  totalCents      Int
+  status      BookingStatus @default(CONFIRMED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([listingId, checkIn, checkOut])
+  @@index([guestId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+
+  @@unique([listingId, authorId])
+}

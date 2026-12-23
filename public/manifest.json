@@ -1,0 +1,21 @@
+{
+  "name": "Stayly Browser Hotel",
+  "short_name": "Stayly Brows",
+  "description": "Build a hotel booking web app. Pages: Home (a search with destination, dates and guests), Results (hotel cards with photos, rating, price per night and amenities, with filters for price, stars and facilities, and a map toggle), Hotel detail (gallery, rooms with prices and availability for the chosen dates, amenities and reviews), and Checkout (guest details, a price breakdown with taxes and a confirmation screen with a booking reference). A My bookings page lets the user view or cancel a stay. Realistic sample hotels. Elegant travel design with large photos, a warm accent color and a responsive layout. make sure wont create all fucntionality just minimal fucntionality but design should top notch. i do need whole functionality just working prototype",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3B82F6",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

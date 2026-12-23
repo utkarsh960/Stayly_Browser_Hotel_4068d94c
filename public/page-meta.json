@@ -1,0 +1,56 @@
+{
+  "/": {
+    "path": "/",
+    "title": "Stayly Browser Hotel",
+    "description": "Stayly Browser Hotel \u2014 Build a hotel booking web app. Pages: Home (a search with destination, dates and guests), Results (hotel cards with photos, rating, price per night an",
+    "og_title": "Stayly Browser Hotel",
+    "og_description": "Stayly Browser Hotel \u2014 Build a hotel booking web app. Pages: Home (a search with destination, dates and guests), Results (hotel cards with photos, rating, price per night an",
+    "og_type": "website",
+    "canonical": "/"
+  },
+  "/bookings": {
+    "path": "/bookings",
+    "title": "Bookings | Stayly Browser Hotel",
+    "description": "Explore Bookings on Stayly Browser Hotel.",
+    "og_title": "Bookings | Stayly Browser Hotel",
+    "og_description": "Explore Bookings on Stayly Browser Hotel.",
+    "og_type": "website",
+    "canonical": "/bookings"
+  },
+  "/checkout": {
+    "path": "/checkout",
+    "title": "Checkout | Stayly Browser Hotel",
+    "description": "Explore Checkout on Stayly Browser Hotel.",
+    "og_title": "Checkout | Stayly Browser Hotel",
+    "og_description": "Explore Checkout on Stayly Browser Hotel.",
+    "og_type": "website",
+    "canonical": "/checkout"
+  },
+  "/compare": {
+    "path": "/compare",
+    "title": "Compare | Stayly Browser Hotel",
+    "description": "Explore Compare on Stayly Browser Hotel.",
+    "og_title": "Compare | Stayly Browser Hotel",
+    "og_description": "Explore Compare on Stayly Browser Hotel.",
+    "og_type": "website",
+    "canonical": "/compare"
+  },
+  "/saved": {
+    "path": "/saved",
+    "title": "Saved | Stayly Browser Hotel",
+    "description": "Explore Saved on Stayly Browser Hotel.",
+    "og_title": "Saved | Stayly Browser Hotel",
+    "og_description": "Explore Saved on Stayly Browser Hotel.",
+    "og_type": "website",
+    "canonical": "/saved"
+  },
+  "/search": {
+    "path": "/search",
+    "title": "Search | Stayly Browser Hotel",
+    "description": "Explore Search on Stayly Browser Hotel.",
+    "og_title": "Search | Stayly Browser Hotel",
+    "og_description": "Explore Search on Stayly Browser Hotel.",
+    "og_type": "website",
+    "canonical": "/search"
+  }
+}

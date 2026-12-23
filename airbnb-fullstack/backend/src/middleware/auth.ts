@@ -18,7 +18,8 @@ export interface TokenPayload {
 
 export function signToken(userId: string): string {
   return jwt.sign({ sub: userId } satisfies TokenPayload, env.JWT_SECRET, {
-    expiresIn: env.JWT_EXPIRES_IN,
+    // JWT_EXPIRES_IN is validated as a non-empty string in config/env.ts
+    expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn'],
     algorithm: 'HS256',
   });
 }

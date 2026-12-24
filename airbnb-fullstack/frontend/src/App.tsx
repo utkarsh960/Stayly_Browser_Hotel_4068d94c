@@ -38,6 +38,8 @@ export default function App() {
                 <Route path="/bookings" element={<MyBookingsPage />} />
                 <Route path="/saved" element={<SavedPage />} />
                 <Route path="/compare" element={<ComparePage />} />
+                <Route path="/login" element={<AuthPage mode="login" />} />
+                <Route path="/register" element={<AuthPage mode="register" />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Layout>

@@ -129,7 +129,13 @@ export interface AuthUser {
   role: 'GUEST' | 'HOST';
 }
 
+/** Alias kept for auth-store compatibility */
+export type User = AuthUser;
+
 export interface LoginResponse {
   token: string;
   user: AuthUser;
 }
+
+/** Legacy alias — prefer LoginResponse */
+export type AuthResponse = LoginResponse;

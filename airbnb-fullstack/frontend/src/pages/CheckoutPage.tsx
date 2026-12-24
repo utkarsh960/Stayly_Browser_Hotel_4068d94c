@@ -158,6 +158,20 @@ export default function CheckoutPage() {
     };
     window.setTimeout(() => {
       addBooking(booking);
+      // Fire-and-forget: persist to backend when the guest is signed in.
+      // Falls through silently for mock-data hotel IDs.
+      if (token) {
+        apiRequest('/bookings', {
+          method: 'POST',
+          auth: true,
+          body: {
+            listingId: hotel.id,
+            checkIn: stay.checkIn,
+            checkOut: stay.checkOut,
+            guests: stay.guests,
+          },
+        }).catch(() => { /* local booking is confirmed regardless */ });
+      }
       navigate(`/confirmation/${booking.id}`);
     }, 900);
   }

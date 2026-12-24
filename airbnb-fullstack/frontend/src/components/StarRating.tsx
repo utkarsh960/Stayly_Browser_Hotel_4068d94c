@@ -20,9 +20,7 @@ export function ScoreBadge({ rating, reviewCount, className }: { rating: number;
       </span>
       <span className="leading-tight">
         <span className="block text-sm font-semibold text-ink">{scoreLabel(rating)}</span>
-        {reviewCount !== undefined && (
-          <span className="block text-xs text-ink-mute">{reviewCount.toLocaleString()} reviews</span>
-        )}
+        {reviewCount !== undefined && <span className="block text-xs text-ink-mute">{reviewCount.toLocaleString()} reviews</span>}
       </span>
     </div>
   );

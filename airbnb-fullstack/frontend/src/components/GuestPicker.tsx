@@ -38,18 +38,35 @@ export default function GuestPicker({ value, onChange, label = 'Guests', classNa
         </span>
       </button>
       {open && (
-        <div className={cn('glass absolute top-full z-[70] mt-3 w-64 rounded-2xl p-4 shadow-lift animate-in fade-in zoom-in-95', align === 'right' ? 'right-0' : 'left-0')}>
+        <div
+          className={cn(
+            'glass absolute top-full z-[70] mt-3 w-64 rounded-2xl p-4 shadow-lift animate-in fade-in zoom-in-95',
+            align === 'right' ? 'right-0' : 'left-0'
+          )}
+        >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm font-semibold text-ink">Guests</p>
               <p className="text-xs text-ink-mute">Adults and children</p>
             </div>
             <div className="flex items-center gap-3">
-              <button type="button" onClick={() => onChange(Math.max(1, value - 1))} disabled={value <= 1} aria-label="Fewer guests" className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 transition hover:border-ink disabled:opacity-30">
+              <button
+                type="button"
+                onClick={() => onChange(Math.max(1, value - 1))}
+                disabled={value <= 1}
+                aria-label="Fewer guests"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 transition hover:border-ink disabled:opacity-30"
+              >
                 <Minus className="h-4 w-4" />
               </button>
               <span className="w-4 text-center text-sm font-semibold tabular-nums text-ink">{value}</span>
-              <button type="button" onClick={() => onChange(Math.min(8, value + 1))} disabled={value >= 8} aria-label="More guests" className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 transition hover:border-ink disabled:opacity-30">
+              <button
+                type="button"
+                onClick={() => onChange(Math.min(8, value + 1))}
+                disabled={value >= 8}
+                aria-label="More guests"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 transition hover:border-ink disabled:opacity-30"
+              >
                 <Plus className="h-4 w-4" />
               </button>
             </div>

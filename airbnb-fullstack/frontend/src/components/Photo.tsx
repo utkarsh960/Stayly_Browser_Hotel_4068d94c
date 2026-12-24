@@ -10,6 +10,9 @@ interface PhotoProps {
   eager?: boolean;
 }
 
+// The shimmer behind the image doubles as a loading placeholder, and a broken photo
+// falls back to an icon so it never leaves a hole in the layout.
+// No fade-in on load: cached images can skip the load event and would stay invisible.
 export default function Photo({ src, alt, className, imgClassName, eager }: PhotoProps) {
   const [failed, setFailed] = useState(false);
 

@@ -29,7 +29,9 @@ export default function Footer() {
             Hand-picked hotels with honest photos, honest prices and free cancellation on every room.
           </p>
           <form onSubmit={subscribe} className="mt-6 flex max-w-sm gap-2">
-            <label className="sr-only" htmlFor="newsletter">Email</label>
+            <label className="sr-only" htmlFor="newsletter">
+              Email
+            </label>
             <input
               id="newsletter"
               type="email"

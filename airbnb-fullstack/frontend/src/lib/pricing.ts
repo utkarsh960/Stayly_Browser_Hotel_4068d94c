@@ -8,6 +8,7 @@ export const round2 = (n: number) => Math.round(n * 100) / 100;
 
 const SEASON = [1.0, 0.95, 0.95, 1.0, 1.0, 1.08, 1.18, 1.2, 1.0, 0.97, 0.96, 1.12];
 
+// Nightly price moves with the weekday and the season, so dates really change what you pay.
 export function nightlyRate(base: number, iso: string): number {
   const d = parseISO(iso);
   const dow = d.getDay();
@@ -68,6 +69,8 @@ export function priceAddons(ids: string[], nights: number, guests: number): Book
 
 export const PROMOS: Record<string, number> = { STAYLY10: 0.1, WELCOME15: 0.15 };
 
+// Deterministic mock availability: the entry room is always bookable,
+// the pricier rooms are sometimes scarce or sold out for a given check-in date.
 function hash(s: string): number {
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
@@ -87,6 +90,7 @@ export function hashOf(s: string): number {
   return hash(s);
 }
 
+// Free cancellation until 48 hours before check-in; after that the first night is kept.
 export function refundFor(total: number, firstNight: number, checkIn: string, now = new Date()): number {
   const cutoff = parseISO(checkIn).getTime() - 48 * 3600 * 1000;
   return now.getTime() <= cutoff ? total : Math.max(0, round2(total - firstNight));

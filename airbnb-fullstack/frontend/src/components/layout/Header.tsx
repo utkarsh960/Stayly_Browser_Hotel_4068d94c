@@ -55,7 +55,9 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          <NavLink to="/search" className={link}>Stays</NavLink>
+          <NavLink to="/search" className={link}>
+            Stays
+          </NavLink>
           <NavLink to="/saved" className={link}>
             <Heart className="h-4 w-4" />
             Saved
@@ -96,7 +98,9 @@ export default function Header() {
               )}
             >
               {CURRENCIES.map((c) => (
-                <option key={c.code} value={c.code}>{c.code}</option>
+                <option key={c.code} value={c.code}>
+                  {c.code}
+                </option>
               ))}
             </select>
           </label>

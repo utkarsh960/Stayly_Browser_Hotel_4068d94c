@@ -28,10 +28,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-canvas">
       <Header />
-      <main
-        key={pathname}
-        className={isHome ? 'flex-1 animate-in fade-in duration-500' : 'flex-1 pt-20 animate-in fade-in duration-500'}
-      >
+      <main key={pathname} className={isHome ? 'flex-1 animate-in fade-in duration-500' : 'flex-1 pt-20 animate-in fade-in duration-500'}>
         {children}
       </main>
       <Footer />

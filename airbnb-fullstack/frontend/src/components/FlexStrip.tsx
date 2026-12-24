@@ -12,6 +12,7 @@ interface FlexStripProps {
   onPick: (checkIn: string, checkOut: string) => void;
 }
 
+// Shows what the same length of stay costs when it starts a few days earlier or later.
 export default function FlexStrip({ stay, base, onPick }: FlexStripProps) {
   const money = useMoney();
   const nights = Math.max(1, nightsBetween(stay.checkIn, stay.checkOut));

@@ -20,7 +20,9 @@ export default function PriceBreakdown({ nights, avg, subtotal, discount, promo,
   return (
     <dl className="space-y-3">
       <div className={row}>
-        <dt className="text-ink-soft">{money(avg)} avg x {nights} {nights === 1 ? 'night' : 'nights'}</dt>
+        <dt className="text-ink-soft">
+          {money(avg)} avg x {nights} {nights === 1 ? 'night' : 'nights'}
+        </dt>
         <dd className="font-medium text-ink">{money(subtotal)}</dd>
       </div>
       {discount > 0 && (

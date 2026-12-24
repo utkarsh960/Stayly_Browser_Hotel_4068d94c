@@ -16,6 +16,7 @@ const VIBE_WORDS: Record<Vibe, string[]> = {
   nature: ['nature', 'jungle', 'rice', 'hike', 'forest', 'green', 'wildlife'],
 };
 
+// A small rule-based concierge: it reads destination, budget, vibe and star level from plain text.
 export function askConcierge(input: string): ConciergeAnswer {
   const text = input.toLowerCase();
 
@@ -36,7 +37,9 @@ export function askConcierge(input: string): ConciergeAnswer {
 
   const score = (h: Hotel) => {
     let s = h.rating;
-    vibes.forEach((v) => { if (h.vibes.includes(v)) s += 3; });
+    vibes.forEach((v) => {
+      if (h.vibes.includes(v)) s += 3;
+    });
     if (vibes.includes('family') && h.rooms.some((r) => r.sleeps >= 4)) s += 1;
     if (wantsLuxury && h.stars === 5) s += 3;
     if (wantsCheap) s += (6 - h.stars) * 0.8 - h.fromPrice / 200;

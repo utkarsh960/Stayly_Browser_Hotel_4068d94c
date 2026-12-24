@@ -2,6 +2,7 @@ import type { Booking } from '@/types';
 
 const stamp = (iso: string) => iso.replace(/-/g, '');
 
+// Builds an all-day calendar event for a stay (check-out day is exclusive in iCalendar).
 export function bookingToICS(b: Booking): string {
   const lines = [
     'BEGIN:VCALENDAR',

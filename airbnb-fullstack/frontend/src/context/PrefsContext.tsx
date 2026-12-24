@@ -88,10 +88,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     []
   );
   const pushRecent = useCallback(
-    (id: string) =>
-      setState((s) =>
-        s.recent[0] === id ? s : { ...s, recent: [id, ...s.recent.filter((x) => x !== id)].slice(0, 6) }
-      ),
+    (id: string) => setState((s) => (s.recent[0] === id ? s : { ...s, recent: [id, ...s.recent.filter((x) => x !== id)].slice(0, 6) })),
     []
   );
   const toggleCompare = useCallback(
@@ -122,6 +119,7 @@ export function usePrefs(): PrefsValue {
   return ctx;
 }
 
+// Short price label for tight spaces such as calendar cells ("1.2K").
 export function useCompactMoney() {
   const { currency } = usePrefs();
   return useCallback(
@@ -134,6 +132,7 @@ export function useCompactMoney() {
   );
 }
 
+// All prices are stored in USD and converted for display.
 export function useMoney() {
   const { currency } = usePrefs();
   return useCallback(

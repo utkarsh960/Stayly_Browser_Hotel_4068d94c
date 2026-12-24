@@ -9,6 +9,7 @@ interface Props {
   checkIn: string;
   checkOut: string;
   onChange: (checkIn: string, checkOut: string) => void;
+  // When set, each day shows the nightly price for this base rate.
   priceBase?: number;
   align?: 'left' | 'right';
   className?: string;
@@ -16,9 +17,22 @@ interface Props {
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
-function Month({ month, draftIn, draftOut, hover, priceBase, onPick, onHover }: {
-  month: string; draftIn: string; draftOut: string | null; hover: string | null;
-  priceBase?: number; onPick: (d: string) => void; onHover: (d: string | null) => void;
+function Month({
+  month,
+  draftIn,
+  draftOut,
+  hover,
+  priceBase,
+  onPick,
+  onHover,
+}: {
+  month: string;
+  draftIn: string;
+  draftOut: string | null;
+  hover: string | null;
+  priceBase?: number;
+  onPick: (d: string) => void;
+  onHover: (d: string | null) => void;
 }) {
   const compact = useCompactMoney();
   const today = todayISO();
@@ -35,7 +49,11 @@ function Month({ month, draftIn, draftOut, hover, priceBase, onPick, onHover }: 
     <div className="w-[280px]">
       <p className="mb-3 text-center font-display text-lg text-ink">{formatMonthYear(month)}</p>
       <div className="grid grid-cols-7 text-center text-[11px] font-semibold uppercase tracking-wider text-ink-mute">
-        {WEEKDAYS.map((w) => <span key={w} className="py-1.5">{w}</span>)}
+        {WEEKDAYS.map((w) => (
+          <span key={w} className="py-1.5">
+            {w}
+          </span>
+        ))}
       </div>
       <div onMouseLeave={() => onHover(null)}>
         {weeks.map((week, wi) => (
@@ -101,7 +119,10 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, priceBase
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     document.addEventListener('mousedown', onDown);
     window.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('mousedown', onDown); window.removeEventListener('keydown', onKey); };
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   function show(which: 'in' | 'out') {
@@ -114,9 +135,14 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, priceBase
 
   function pick(d: string) {
     if (picking === 'in' || draftOut !== null || d <= draftIn) {
-      setDraftIn(d); setDraftOut(null); setPicking('out'); return;
+      setDraftIn(d);
+      setDraftOut(null);
+      setPicking('out');
+      return;
     }
-    onChange(draftIn, d); setDraftOut(d); setOpen(false);
+    onChange(draftIn, d);
+    setDraftOut(d);
+    setOpen(false);
   }
 
   const nights = draftOut ? nightsBetween(draftIn, draftOut) : 0;
@@ -141,6 +167,7 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, priceBase
         {field('Check-in', checkIn, 'in')}
         {field('Check-out', checkOut, 'out')}
       </div>
+
       {open && (
         <div
           role="dialog"
@@ -151,10 +178,21 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, priceBase
           )}
         >
           <div className="relative flex gap-8">
-            <button type="button" onClick={() => setMonth(addMonths(month, -1))} disabled={month <= thisMonth} aria-label="Previous month" className="absolute -left-1 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-ink/10 disabled:opacity-25">
+            <button
+              type="button"
+              onClick={() => setMonth(addMonths(month, -1))}
+              disabled={month <= thisMonth}
+              aria-label="Previous month"
+              className="absolute -left-1 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-ink/10 disabled:opacity-25"
+            >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <button type="button" onClick={() => setMonth(addMonths(month, 1))} aria-label="Next month" className="absolute -right-1 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-ink/10">
+            <button
+              type="button"
+              onClick={() => setMonth(addMonths(month, 1))}
+              aria-label="Next month"
+              className="absolute -right-1 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-ink/10"
+            >
               <ChevronRight className="h-5 w-5" />
             </button>
             <Month month={month} draftIn={draftIn} draftOut={draftOut} hover={hover} priceBase={priceBase} onPick={pick} onHover={setHover} />
@@ -165,8 +203,15 @@ export default function DateRangePicker({ checkIn, checkOut, onChange, priceBase
           <div className="mt-4 flex items-center justify-between border-t border-ink/10 pt-4 text-sm">
             <span className="text-ink-soft">
               {draftOut ? (
-                <><strong className="text-ink">{nights} {nights === 1 ? 'night' : 'nights'}</strong> — {formatShort(draftIn)} to {formatShort(draftOut)}</>
-              ) : 'Now pick your check-out day'}
+                <>
+                  <strong className="text-ink">
+                    {nights} {nights === 1 ? 'night' : 'nights'}
+                  </strong>{' '}
+                  - {formatShort(draftIn)} to {formatShort(draftOut)}
+                </>
+              ) : (
+                'Now pick your check-out day'
+              )}
             </span>
             {priceBase ? <span className="text-xs text-sage">Green days are the cheapest</span> : null}
           </div>

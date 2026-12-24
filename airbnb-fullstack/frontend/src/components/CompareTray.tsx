@@ -26,16 +26,18 @@ export default function CompareTray() {
           </li>
         ))}
       </ul>
-      <p className="flex-1 text-sm font-medium text-ink">{items.length} of 3 to compare</p>
-      <button type="button" onClick={clearCompare} className="text-xs font-medium text-ink-mute hover:text-ink">Clear</button>
+      <p className="flex-1 text-sm font-medium text-ink">
+        {items.length} of 3 to compare
+      </p>
+      <button type="button" onClick={clearCompare} className="text-xs font-medium text-ink-mute hover:text-ink">
+        Clear
+      </button>
       {items.length >= 2 ? (
         <Link to={`/compare?ids=${items.map((h) => h.id).join(',')}`} className={buttonClass({ size: 'sm' })}>
           Compare
         </Link>
       ) : (
-        <span className={buttonClass({ size: 'sm', variant: 'outline', className: 'pointer-events-none opacity-60' })}>
-          Pick one more
-        </span>
+        <span className={buttonClass({ size: 'sm', variant: 'outline', className: 'pointer-events-none opacity-60' })}>Pick one more</span>
       )}
     </div>
   );

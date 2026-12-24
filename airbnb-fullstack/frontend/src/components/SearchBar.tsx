@@ -20,6 +20,7 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
+  // Keep the bar in sync when the URL changes (for example from a destination card).
   const query = params.toString();
   useEffect(() => {
     const s = readStay(params);
@@ -39,9 +40,7 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
 
-  const suggestions = destinations.filter((d) =>
-    `${d.name} ${d.country}`.toLowerCase().includes(dest.trim().toLowerCase())
-  );
+  const suggestions = destinations.filter((d) => `${d.name} ${d.country}`.toLowerCase().includes(dest.trim().toLowerCase()));
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -54,7 +53,10 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
   const divider = 'lg:border-l lg:border-ink/10';
 
   return (
-    <form onSubmit={submit} className={cn('glass relative rounded-[32px] p-2.5 text-left', compact ? 'shadow-card' : 'shadow-lift')}>
+    <form
+      onSubmit={submit}
+      className={cn('glass relative rounded-[32px] p-2.5 text-left', compact ? 'shadow-card' : 'shadow-lift')}
+    >
       <div className="grid gap-1 lg:grid-cols-[1.4fr_1.7fr_0.9fr_auto] lg:items-center">
         <div ref={wrapRef} className="relative rounded-2xl px-4 py-3 transition hover:bg-ink/[0.05] lg:py-2">
           <label htmlFor="dest" className="block text-[11px] font-semibold uppercase tracking-wider text-ink-mute">
@@ -66,9 +68,12 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
               id="dest"
               value={dest}
               autoComplete="off"
-              placeholder="Anywhere — try Bali or Paris"
+              placeholder="Anywhere - try Bali or Paris"
               onFocus={() => setOpen(true)}
-              onChange={(e) => { setDest(e.target.value); setOpen(true); }}
+              onChange={(e) => {
+                setDest(e.target.value);
+                setOpen(true);
+              }}
               className="w-full bg-transparent text-[15px] font-medium text-ink outline-none placeholder:text-ink-mute/60"
             />
           </div>
@@ -78,13 +83,17 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
                 <li key={d.id}>
                   <button
                     type="button"
-                    onMouseDown={(e) => { e.preventDefault(); setDest(d.name); setOpen(false); }}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      setDest(d.name);
+                      setOpen(false);
+                    }}
                     className="flex w-full items-center gap-3 rounded-xl p-2 text-left transition hover:bg-ink/[0.06]"
                   >
                     <img src={photo(d.image, 120)} alt="" className="h-11 w-11 rounded-lg object-cover" />
                     <span>
                       <span className="block text-sm font-semibold text-ink">{d.name}</span>
-                      <span className="block text-xs text-ink-mute">{d.country} — {d.blurb}</span>
+                      <span className="block text-xs text-ink-mute">{d.country} - {d.blurb}</span>
                     </span>
                   </button>
                 </li>
@@ -96,7 +105,10 @@ export default function SearchBar({ compact = false }: { compact?: boolean }) {
         <DateRangePicker
           checkIn={checkIn}
           checkOut={checkOut}
-          onChange={(a, b) => { setCheckIn(a); setCheckOut(b); }}
+          onChange={(a, b) => {
+            setCheckIn(a);
+            setCheckOut(b);
+          }}
           priceBase={150}
           className={divider}
         />

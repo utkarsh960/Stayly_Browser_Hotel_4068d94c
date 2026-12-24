@@ -78,9 +78,7 @@ export function Chip({
       aria-pressed={active}
       className={cn(
         'inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200',
-        active
-          ? 'border-ink bg-ink text-canvas'
-          : 'border-ink/15 bg-surface text-ink-soft hover:border-ink/40 hover:text-ink',
+        active ? 'border-ink bg-ink text-canvas' : 'border-ink/15 bg-surface text-ink-soft hover:border-ink/40 hover:text-ink',
         className
       )}
       {...props}
@@ -112,11 +110,7 @@ export function Field({
           error ? 'border-red-400' : 'border-ink/15'
         )}
       />
-      {error ? (
-        <p className="mt-1.5 text-sm text-red-500">{error}</p>
-      ) : hint ? (
-        <p className="mt-1.5 text-sm text-ink-mute">{hint}</p>
-      ) : null}
+      {error ? <p className="mt-1.5 text-sm text-red-500">{error}</p> : hint ? <p className="mt-1.5 text-sm text-ink-mute">{hint}</p> : null}
     </div>
   );
 }
@@ -136,7 +130,9 @@ export function Modal({
 }) {
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);

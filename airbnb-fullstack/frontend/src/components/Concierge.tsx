@@ -28,10 +28,18 @@ function Typed({ text, onDone }: { text: string; onDone: () => void }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { setN(text.length); onDone(); return; }
+    if (reduce) {
+      setN(text.length);
+      onDone();
+      return;
+    }
     const t = window.setInterval(() => {
       setN((v) => {
-        if (v + 3 >= text.length) { window.clearInterval(t); onDone(); return text.length; }
+        if (v + 3 >= text.length) {
+          window.clearInterval(t);
+          onDone();
+          return text.length;
+        }
         return v + 3;
       });
     }, 16);
@@ -82,7 +90,10 @@ export default function Concierge() {
     }, 650);
   }
 
-  function submit(e: FormEvent) { e.preventDefault(); ask(input); }
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    ask(input);
+  }
 
   if (!conciergeOpen) return null;
   return (
@@ -96,7 +107,7 @@ export default function Concierge() {
             </span>
             <div>
               <p className="font-display text-lg leading-tight text-ink">Concierge</p>
-              <p className="text-xs text-ink-mute">Demo assistant — rule based, not a live model</p>
+              <p className="text-xs text-ink-mute">Demo assistant - rule based, not a live model</p>
             </div>
           </div>
           <button type="button" onClick={() => setConciergeOpen(false)} aria-label="Close concierge" className="rounded-full p-2 text-ink-mute transition hover:bg-ink/5">
@@ -107,10 +118,12 @@ export default function Concierge() {
         <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5">
           {msgs.map((m) => (
             <div key={m.id} className={cn('flex flex-col gap-3', m.role === 'user' ? 'items-end' : 'items-start')}>
-              <div className={cn(
-                'max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
-                m.role === 'user' ? 'rounded-br-md bg-ink text-canvas' : 'rounded-bl-md bg-sunken text-ink'
-              )}>
+              <div
+                className={cn(
+                  'max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
+                  m.role === 'user' ? 'rounded-br-md bg-ink text-canvas' : 'rounded-bl-md bg-sunken text-ink'
+                )}
+              >
                 {m.typed ? <Typed text={m.text} onDone={() => setDone((d) => ({ ...d, [m.id]: true }))} /> : m.text}
               </div>
               {m.hotels && (m.typed ? done[m.id] : true) && (
@@ -127,7 +140,7 @@ export default function Concierge() {
                           <Stars count={h.stars} />
                           <span className="block truncate font-display text-base leading-tight text-ink">{h.name}</span>
                           <span className="block truncate text-xs text-ink-mute">
-                            {h.city} — from {money(h.fromPrice)} / night — {h.rating.toFixed(1)}
+                            {h.city} - from {money(h.fromPrice)} / night - {h.rating.toFixed(1)}
                           </span>
                         </span>
                       </Link>
@@ -168,12 +181,7 @@ export default function Concierge() {
               aria-label="Message the concierge"
               className="h-10 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-mute/70"
             />
-            <button
-              type="submit"
-              disabled={!input.trim() || thinking}
-              aria-label="Send"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white transition hover:bg-accent-dark disabled:opacity-40"
-            >
+            <button type="submit" disabled={!input.trim() || thinking} aria-label="Send" className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white transition hover:bg-accent-dark disabled:opacity-40">
               <ArrowUp className="h-5 w-5" />
             </button>
           </form>

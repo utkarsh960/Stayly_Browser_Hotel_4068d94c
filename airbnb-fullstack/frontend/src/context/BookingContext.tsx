@@ -61,7 +61,7 @@ function load(): Booking[] {
       if (Array.isArray(parsed)) return parsed as Booking[];
     }
   } catch {
-    // fall through to seed
+    // storage unavailable: fall through to the seed
   }
   return seedBooking();
 }
@@ -73,15 +73,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
     } catch {
-      // ignore
+      // ignore: the session still works without persistence
     }
   }, [bookings]);
 
   const addBooking = useCallback((b: Booking) => setBookings((prev) => [b, ...prev]), []);
 
   const updateBooking = useCallback(
-    (id: string, patch: Partial<Booking>) =>
-      setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b))),
+    (id: string, patch: Partial<Booking>) => setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b))),
     []
   );
 

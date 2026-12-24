@@ -104,7 +104,9 @@ export default function HotelCard({ hotel, stay, nights, layout = 'row', active,
             <div className="min-w-0">
               <Stars count={hotel.stars} />
               <h3 className="mt-1.5 truncate font-display text-xl leading-tight text-ink">
-                <Link to={to} className="hover:text-accent">{hotel.name}</Link>
+                <Link to={to} className="hover:text-accent">
+                  {hotel.name}
+                </Link>
               </h3>
               <p className="mt-1 flex items-center gap-1 truncate text-sm text-ink-mute">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
@@ -141,7 +143,9 @@ export default function HotelCard({ hotel, stay, nights, layout = 'row', active,
         <div className="flex flex-col">
           <Stars count={hotel.stars} />
           <h3 className="mt-1.5 font-display text-2xl leading-tight text-ink">
-            <Link to={to} className="hover:text-accent">{hotel.name}</Link>
+            <Link to={to} className="hover:text-accent">
+              {hotel.name}
+            </Link>
           </h3>
           <p className="mt-1 flex items-center gap-1 text-sm text-ink-mute">
             <MapPin className="h-3.5 w-3.5" />
@@ -174,7 +178,7 @@ export default function HotelCard({ hotel, stay, nights, layout = 'row', active,
               <span className="text-sm text-ink-mute"> / night</span>
             </p>
             <p className="text-xs text-ink-mute">
-              {money(q.total)} total — {nights} {nights === 1 ? 'night' : 'nights'}, incl. taxes
+              {money(q.total)} total - {nights} {nights === 1 ? 'night' : 'nights'}, incl. taxes
             </p>
             <Link to={to} className={buttonClass({ variant: 'dark', size: 'sm', className: 'mt-3' })}>
               View stay

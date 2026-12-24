@@ -139,3 +139,31 @@ export interface LoginResponse {
 
 /** Legacy alias — prefer LoginResponse */
 export type AuthResponse = LoginResponse;
+
+// ── API response shapes ───────────────────────────────────────────────────────
+// Used by the original scaffold pages (ListingCard, BookingsPage, ListingPage).
+// Keep these separate from the design-system Hotel/Room/Review/Booking shapes.
+
+export interface ListingSummary {
+  id: string;
+  title: string;
+  city: string;
+  country: string;
+  pricePerNightCents: number;
+  imageUrl: string | null;
+  host: { id: string; name: string };
+}
+
+export interface ListingDetail extends ListingSummary {
+  description: string;
+  maxGuests: number;
+  rating: number | null;
+  reviewCount: number;
+}
+
+export interface Paginated<T> {
+  items: T[];
+  total?: number;
+  page?: number;
+  limit?: number;
+}

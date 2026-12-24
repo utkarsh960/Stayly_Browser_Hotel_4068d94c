@@ -20,12 +20,12 @@ export function BookingsPage() {
 
   const bookingsQuery = useQuery({
     queryKey: ['bookings'],
-    queryFn: () => apiRequest<Paginated<Booking>>('/bookings'),
+    queryFn: () => apiRequest<Paginated<ApiBooking>>('/bookings'),
   });
 
   const cancelMutation = useMutation({
     mutationFn: (id: string) =>
-      apiRequest<{ booking: Booking }>(`/bookings/${id}/cancel`, { method: 'POST', auth: true }),
+      apiRequest<{ booking: ApiBooking }>(`/bookings/${id}/cancel`, { method: 'POST', auth: true }),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['bookings'] }),
   });
 

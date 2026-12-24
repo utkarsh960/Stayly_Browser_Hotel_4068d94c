@@ -33,6 +33,7 @@ export default function CheckoutPage() {
   const navigate = useNavigate();
   const money = useMoney();
   const { addBooking } = useBookings();
+  const token = useAuthStore((s) => s.token);
 
   const hotel = getHotel(params.get('hotel'));
   const roomIndex = hotel ? hotel.rooms.findIndex((r) => r.id === params.get('room')) : -1;

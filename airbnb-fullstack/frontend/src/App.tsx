@@ -13,6 +13,7 @@ import BookingConfirmationPage from '@/pages/BookingConfirmationPage';
 import MyBookingsPage from '@/pages/MyBookingsPage';
 import SavedPage from '@/pages/SavedPage';
 import ComparePage from '@/pages/ComparePage';
+import AuthPage from '@/pages/AuthPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
 function ThemedToaster() {

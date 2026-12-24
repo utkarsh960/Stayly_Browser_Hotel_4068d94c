@@ -1,8 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronLeft, Clock, MapPin, PawPrint, Share2, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { getHotel, hotels } from '@/lib/data';
+import { fetchListingHotel } from '@/lib/listings';
+import type { Hotel } from '@/types';
 import { quote, roomsLeft } from '@/lib/pricing';
 import { stayQuery, useStay } from '@/lib/search';
 import { useMoney, usePrefs } from '@/context/PrefsContext';
@@ -30,10 +32,23 @@ const SECTIONS = [
 
 export default function HotelDetailPage() {
   const { hotelId } = useParams();
-  const hotel = getHotel(hotelId);
   const money = useMoney();
   const { pushRecent } = usePrefs();
   const { stay, nights, update } = useStay();
+
+  // Start with mock data immediately so the page renders without a flash,
+  // then replace with live data once the API responds.
+  const [hotel, setHotel] = useState<Hotel | undefined>(() => getHotel(hotelId));
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!hotelId) { setLoading(false); return; }
+    setLoading(true);
+    fetchListingHotel(hotelId)
+      .then((live) => setHotel(live))
+      .catch(() => setHotel(getHotel(hotelId)))   // fall back to mock data
+      .finally(() => setLoading(false));
+  }, [hotelId]);
 
   useEffect(() => {
     if (hotel) pushRecent(hotel.id);
@@ -52,6 +67,17 @@ export default function HotelDetailPage() {
     ];
   }, [hotel]);
 
+  // ── Loading skeleton ──────────────────────────────────────────────────────
+  if (loading && !hotel) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 py-32 text-center">
+        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-accent border-t-transparent" />
+        <p className="mt-4 text-ink-soft">Loading property…</p>
+      </div>
+    );
+  }
+
+  // ── Not found ─────────────────────────────────────────────────────────────
   if (!hotel) {
     return (
       <div className="mx-auto max-w-xl px-4 py-32 text-center">
@@ -66,9 +92,16 @@ export default function HotelDetailPage() {
 
   const cheapest = quote(hotel.rooms[0].price, stay.checkIn, stay.checkOut);
   const backHref = `/search?${stayQuery({ ...stay, destination: hotel.destination })}`;
+
+  // Similar hotels: use mock list first; if live, filter to same country/city.
   const similar = hotels
     .filter((h) => h.id !== hotel.id)
-    .map((h) => ({ h, score: (h.destination === hotel.destination ? 3 : 0) + h.vibes.filter((v) => hotel.vibes.includes(v)).length }))
+    .map((h) => ({
+      h,
+      score:
+        (h.destination === hotel.destination ? 3 : 0) +
+        h.vibes.filter((v) => hotel.vibes.includes(v)).length,
+    }))
     .sort((a, b) => b.score - a.score || b.h.rating - a.h.rating)
     .slice(0, 3)
     .map((x) => x.h);
@@ -89,7 +122,10 @@ export default function HotelDetailPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <Link to={backHref} className="inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:text-accent">
+      <Link
+        to={backHref}
+        className="inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:text-accent"
+      >
         <ChevronLeft className="h-4 w-4" />
         Back to {hotel.destination}
       </Link>
@@ -109,7 +145,12 @@ export default function HotelDetailPage() {
         <div className="flex items-center gap-4">
           <ScoreBadge rating={hotel.rating} reviewCount={hotel.reviewCount} />
           <SaveButton id={hotel.id} className="border-ink/15" />
-          <button type="button" onClick={share} aria-label="Share" className="glass flex h-10 w-10 items-center justify-center rounded-full transition hover:scale-110">
+          <button
+            type="button"
+            onClick={share}
+            aria-label="Share"
+            className="glass flex h-10 w-10 items-center justify-center rounded-full transition hover:scale-110"
+          >
             <Share2 className="h-5 w-5" />
           </button>
         </div>
@@ -127,21 +168,30 @@ export default function HotelDetailPage() {
             <Reveal>
               <h2 className="text-4xl text-ink sm:text-5xl">{hotel.tagline}</h2>
               <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">{hotel.description}</p>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-                {hotel.highlights.map((h) => (
-                  <li key={h} className="flex flex-col gap-3 rounded-[24px] bg-sunken p-5">
-                    <Sparkles className="h-5 w-5 text-accent" />
-                    <span className="text-sm font-medium leading-snug text-ink">{h}</span>
-                  </li>
-                ))}
-              </ul>
+              {hotel.highlights.length > 0 && (
+                <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+                  {hotel.highlights.map((h) => (
+                    <li key={h} className="flex flex-col gap-3 rounded-[24px] bg-sunken p-5">
+                      <Sparkles className="h-5 w-5 text-accent" />
+                      <span className="text-sm font-medium leading-snug text-ink">{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div className="mt-8 grid gap-3 text-sm sm:grid-cols-3">
                 {[
                   { icon: Clock, t: 'Check-in 3 pm', s: 'Check-out 11 am' },
                   { icon: Users, t: 'Families welcome', s: 'Cots on request' },
-                  { icon: PawPrint, t: hotel.amenities.includes('pets') ? 'Pets welcome' : 'No pets', s: 'House rules apply' },
+                  {
+                    icon: PawPrint,
+                    t: hotel.amenities.includes('pets') ? 'Pets welcome' : 'No pets',
+                    s: 'House rules apply',
+                  },
                 ].map(({ icon: Icon, t, s }) => (
-                  <div key={t} className="flex items-center gap-3 rounded-2xl border border-ink/10 px-4 py-3.5">
+                  <div
+                    key={t}
+                    className="flex items-center gap-3 rounded-2xl border border-ink/10 px-4 py-3.5"
+                  >
                     <Icon className="h-5 w-5 text-ink-mute" />
                     <span>
                       <span className="block font-medium text-ink">{t}</span>
@@ -156,7 +206,8 @@ export default function HotelDetailPage() {
           <section id="rooms" className="scroll-mt-32">
             <h2 className="text-4xl text-ink sm:text-5xl">Choose your room</h2>
             <p className="mt-2 text-ink-soft">
-              {nights} {nights === 1 ? 'night' : 'nights'} - {stay.guests} {stay.guests === 1 ? 'guest' : 'guests'}. Prices follow your dates.
+              {nights} {nights === 1 ? 'night' : 'nights'} &mdash; {stay.guests}{' '}
+              {stay.guests === 1 ? 'guest' : 'guests'}. Prices follow your dates.
             </p>
             <div className="mt-8 space-y-5">
               {hotel.rooms.map((room, i) => (
@@ -174,22 +225,27 @@ export default function HotelDetailPage() {
             </div>
           </section>
 
-          <section id="amenities" className="scroll-mt-32">
-            <h2 className="text-4xl text-ink sm:text-5xl">What this place offers</h2>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {hotel.amenities.map((a) => {
-                const Icon = AMENITY_META[a].icon;
-                return (
-                  <li key={a} className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3.5 shadow-card">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent-dark">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="text-sm font-medium text-ink">{AMENITY_META[a].label}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          {hotel.amenities.length > 0 && (
+            <section id="amenities" className="scroll-mt-32">
+              <h2 className="text-4xl text-ink sm:text-5xl">What this place offers</h2>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {hotel.amenities.map((a) => {
+                  const Icon = AMENITY_META[a].icon;
+                  return (
+                    <li
+                      key={a}
+                      className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-3.5 shadow-card"
+                    >
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent-dark">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="text-sm font-medium text-ink">{AMENITY_META[a].label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           <section id="location" className="scroll-mt-32">
             <h2 className="mb-8 text-4xl text-ink sm:text-5xl">Around the hotel</h2>
@@ -229,18 +285,29 @@ export default function HotelDetailPage() {
                 align="right"
               />
               <div className="border-t border-ink/10">
-                <GuestPicker value={stay.guests} onChange={(g) => update({ guests: g })} align="right" />
+                <GuestPicker
+                  value={stay.guests}
+                  onChange={(g) => update({ guests: g })}
+                  align="right"
+                />
               </div>
             </div>
 
-            <Button size="lg" className="w-full" onClick={() => document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            <Button
+              size="lg"
+              className="w-full"
+              onClick={() =>
+                document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            >
               See rooms and prices
             </Button>
 
             <dl className="space-y-2 border-t border-ink/10 pt-4 text-sm">
               <div className="flex justify-between text-ink-soft">
                 <dt>
-                  {money(cheapest.avg)} x {cheapest.nights} {cheapest.nights === 1 ? 'night' : 'nights'}
+                  {money(cheapest.avg)} &times; {cheapest.nights}{' '}
+                  {cheapest.nights === 1 ? 'night' : 'nights'}
                 </dt>
                 <dd>{money(cheapest.subtotal)}</dd>
               </div>
@@ -261,14 +328,16 @@ export default function HotelDetailPage() {
         </aside>
       </div>
 
-      <section className="mt-24">
-        <h2 className="text-4xl text-ink sm:text-5xl">You might also like</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {similar.map((h) => (
-            <HotelCard key={h.id} hotel={h} stay={stay} nights={nights} layout="grid" showCompare={false} />
-          ))}
-        </div>
-      </section>
+      {similar.length > 0 && (
+        <section className="mt-24">
+          <h2 className="text-4xl text-ink sm:text-5xl">You might also like</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {similar.map((h) => (
+              <HotelCard key={h.id} hotel={h} stay={stay} nights={nights} layout="grid" showCompare={false} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

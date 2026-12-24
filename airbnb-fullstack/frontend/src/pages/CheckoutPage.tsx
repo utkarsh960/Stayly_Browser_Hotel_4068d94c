@@ -10,6 +10,8 @@ import { ADDONS, PROMOS, priceAddons, quote, roomsLeft } from '@/lib/pricing';
 import { readStay, stayQuery } from '@/lib/search';
 import { useMoney } from '@/context/PrefsContext';
 import { useBookings } from '@/context/BookingContext';
+import { apiRequest } from '@/lib/api';
+import { useAuthStore } from '@/store/auth';
 import Photo from '@/components/Photo';
 import PriceBreakdown from '@/components/PriceBreakdown';
 import { Stars } from '@/components/StarRating';

@@ -52,7 +52,7 @@ export function ListingPage() {
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState(1);
   const [bookingError, setBookingError] = useState<string | null>(null);
-  const [confirmed, setConfirmed] = useState<Booking | null>(null);
+  const [confirmed, setConfirmed] = useState<ApiBooking | null>(null);
 
   const listingQuery = useQuery({
     queryKey: ['listing', id],
